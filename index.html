@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeSpecter - Criação de Sites</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Menu principal">
+      <div class="logo">CodeSpecter</div>
+      <button class="menu-toggle" aria-expanded="false" aria-label="Abrir menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#precos">Planos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <h1>Sites Profissionais & Responsivos</h1>
+      <p>Transformamos sua ideia em um site moderno, rápido e otimizado para todos os dispositivos.</p>
+      <a href="#contato" class="btn">Começar Agora</a>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="sobre reveal">
+    <h2>Sobre Nós</h2>
+    <p>A <strong>CodeSpecter</strong> é especializada em desenvolvimento de sites únicos, com foco em design moderno, performance e experiência do usuário.</p>
+  </section>
+
+  <!-- Preços -->
+  <section id="precos" class="precos reveal">
+    <h2>Planos & Preços</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Simples</h3>
+        <p>Landing page moderna e responsiva.</p>
+        <span class="preco">R$ 150</span>
+      </div>
+      <div class="card destaque">
+        <h3>Intermediário</h3>
+        <p>Até 5 páginas com design personalizado.</p>
+        <span class="preco">R$ 300</span>
+      </div>
+      <div class="card">
+        <h3>Profissional</h3>
+        <p>Site completo + blog + integrações.</p>
+        <span class="preco">R$ 500</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="contato reveal">
+    <h2>Contato</h2>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:samukagamerr90@gmail.com">samukagamerr90@gmail.com</a></li>
+      <li><strong>Discord:</strong> comaru</li>
+      <li><strong>WhatsApp:</strong> (83) 99603-3420</li>
+      <li><strong>Pix:</strong> chave aleatória</li>
+    </ul>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2025 CodeSpecter - Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Menu responsivo
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true' || false;
+      menuToggle.setAttribute('aria-expanded', !expanded);
+      navLinks.classList.toggle('active');
+    });
+
+    // Animações ao rolar
+    const reveals = document.querySelectorAll('.reveal');
+    window.addEventListener('scroll', () => {
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const elementVisible = 100;
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add('active');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
